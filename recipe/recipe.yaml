@@ -1,5 +1,5 @@
 context:
-  version: "1.0.3"
+  version: "1.1.0"
 
 package:
   name: speckit
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/s/speckit/speckit-${{ version }}.tar.gz
-  sha256: 0b6c42647e310237de7b84a343939f726301517cf6484dd7489125cfac630393
+  sha256: 7ffd7ad3ee4832fce0728b7f6cc4c287d21d228c14b1db7239dc0d4bacfaa97e
 
 build:
   noarch: python
