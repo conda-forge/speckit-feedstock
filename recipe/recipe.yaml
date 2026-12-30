@@ -1,5 +1,5 @@
 context:
-  version: "1.1.0"
+  version: "1.2.0"
 
 package:
   name: speckit
@@ -7,12 +7,16 @@ package:
 
 source:
   url: https://pypi.org/packages/source/s/speckit/speckit-${{ version }}.tar.gz
-  sha256: 7ffd7ad3ee4832fce0728b7f6cc4c287d21d228c14b1db7239dc0d4bacfaa97e
+  sha256: 5601476946f6119dcc2d3b07bcb1bdb8e1411f56ab30e219d7d29b5d8bddf62b
 
 build:
   noarch: python
   script: python -m pip install . -vv --no-deps --no-build-isolation
   number: 0
+  python:
+    entry_points:
+      - speckit = speckit.cli:main
+      - speckit-mcp = speckit.mcp_server:main
 
 requirements:
   host:
@@ -25,7 +29,6 @@ requirements:
     - numpy
     - scipy
     - matplotlib-base
-    - numba
 
 tests:
   - python:
@@ -44,6 +47,7 @@ about:
   license_file:
     - LICENSE
     - NOTICE
+    - AUTHORS
 
 extra:
   recipe-maintainers:
